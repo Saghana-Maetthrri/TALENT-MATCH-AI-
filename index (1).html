@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TalentMatch AI — Unified Recruitment Platform</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        primary: '#2563eb',
+        'primary-hover': '#1d4ed8',
+        'on-primary': '#ffffff',
+        secondary: '#64748b',
+        neutral: '#0f172a',
+        accent: '#f59e0b',
+        surface: '#ffffff',
+        'on-surface': '#0f172a',
+        'on-surface-variant': '#475569',
+        'surface-dim': '#f8fafc',
+        'surface-container': '#f1f5f9',
+        background: '#ffffff',
+        'text-primary': '#0f172a',
+        'text-secondary': '#475569',
+        'text-muted': '#94a3b8',
+        border: '#e2e8f0',
+        outline: '#e2e8f0',
+        'border-subtle': '#f1f5f9',
+        error: '#ef4444',
+        success: '#10b981',
+      },
+      fontFamily: {
+        sans: ['"Roboto"', 'sans-serif'],
+        display: ['"Google Sans"', 'sans-serif'],
+        headline: ['"Google Sans"', 'sans-serif'],
+        title: ['"Google Sans"', 'sans-serif'],
+        body: ['"Roboto"', 'sans-serif'],
+        label: ['"Roboto"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+        'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      borderRadius: {
+        sm: '2px', DEFAULT: '4px', md: '6px', lg: '8px', xl: '12px', full: '9999px',
+      },
+      spacing: { xs: '4px', sm: '8px', md: '16px', lg: '24px', xl: '32px' },
+      transitionDuration: { fast: '150ms', standard: '250ms' },
+      transitionTimingFunction: { fast: 'ease-out', standard: 'ease-in-out' },
+    },
+  },
+  plugins: [],
+};</script>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+      font-family: 'Material Symbols Outlined'; font-weight: normal; font-style: normal;
+      font-size: 24px; -webkit-font-smoothing: antialiased;
+    }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    section[id] { scroll-margin-top: 80px; }
+    .spinner { width: 40px; height: 40px; border: 4px solid #e2e8f0; border-top-color: #2563eb; border-radius: 9999px; animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .bar-fill { transition: width 400ms ease-in-out; }
+    .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .toast-in { animation: slidein 200ms ease-out; }
+    @keyframes slidein { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+  </style>
+</head>
+<body class="bg-background text-text-primary font-body antialiased">
+<div class="min-h-screen flex flex-col bg-background">
+
+  <!-- ============ TOP NAVIGATION ============ -->
+  <header class="bg-surface border-b border-border px-4 md:px-8 py-4 sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-6">
+      <a href="#hero" class="flex items-center gap-3 shrink-0">
+        <div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-on-primary text-title-lg" aria-hidden="true">auto_awesome</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-lg text-text-primary leading-tight">TalentMatch AI</span>
+          <span class="font-body text-label-sm text-text-secondary">Intelligent Candidate Matching</span>
+        </div>
+      </a>
+
+      <nav aria-label="Page sections" class="hidden lg:flex items-center gap-5">
+        <a href="#dashboard" class="font-body text-body-sm text-text-secondary hover:text-primary transition-colors duration-fast">Dashboard</a>
+        <a href="#requisitions" class="font-body text-body-sm text-text-secondary hover:text-primary transition-colors duration-fast">Job Roles</a>
+        <a href="#screening" class="font-body text-body-sm text-text-secondary hover:text-primary transition-colors duration-fast">AI Screening</a>
+        <a href="#candidates" class="font-body text-body-sm text-text-secondary hover:text-primary transition-colors duration-fast">Candidates</a>
+        <a href="#match-detail" class="font-body text-body-sm text-text-secondary hover:text-primary transition-colors duration-fast">Match Detail</a>
+        <a href="#comparison" class="font-body text-body-sm text-text-secondary hover:text-primary transition-colors duration-fast">Comparison</a>
+        <a href="#analytics" class="font-body text-body-sm text-text-secondary hover:text-primary transition-colors duration-fast">Analytics</a>
+      </nav>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="#screening" class="hidden sm:inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm px-4 py-2 rounded-lg transition-colors duration-fast">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">upload_file</span>
+          <span>Upload Resumes</span>
+        </a>
+        <button id="menu-toggle" type="button" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-border bg-surface text-text-primary" aria-label="Open menu" aria-expanded="false">
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" class="lg:hidden max-w-7xl mx-auto mt-4 flex flex-col gap-1 border-t border-border pt-3" hidden>
+      <a href="#dashboard" class="mobile-link py-2 font-body text-body-sm text-text-secondary">Dashboard</a>
+      <a href="#requisitions" class="mobile-link py-2 font-body text-body-sm text-text-secondary">Job Roles</a>
+      <a href="#screening" class="mobile-link py-2 font-body text-body-sm text-text-secondary">AI Screening</a>
+      <a href="#candidates" class="mobile-link py-2 font-body text-body-sm text-text-secondary">Candidates</a>
+      <a href="#match-detail" class="mobile-link py-2 font-body text-body-sm text-text-secondary">Match Detail</a>
+      <a href="#comparison" class="mobile-link py-2 font-body text-body-sm text-text-secondary">Comparison</a>
+      <a href="#analytics" class="mobile-link py-2 font-body text-body-sm text-text-secondary">Analytics</a>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- ============ 1. HERO & PLATFORM KPIs ============ -->
+    <section id="hero" class="bg-surface-dim border-b border-border px-4 md:px-8 py-16">
+      <div class="max-w-7xl mx-auto flex flex-col gap-10">
+        <div class="max-w-3xl flex flex-col gap-4">
+          <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-text-primary">
+            Screen hundreds of resumes in seconds with transparent AI matching
+          </h1>
+          <p class="font-body text-body-md text-text-secondary">
+            TalentMatch AI reads candidate resumes, compares skills and experience against your job designations, and ranks candidates with a score that explains itself.
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#screening" class="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm px-5 py-2.5 rounded-lg transition-colors duration-fast">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">play_arrow</span>
+              <span>Start AI Screening</span>
+            </a>
+            <a href="#dashboard" class="inline-flex items-center justify-center gap-2 bg-surface border border-border hover:bg-surface-container text-text-primary font-body text-body-sm px-5 py-2.5 rounded-lg transition-colors duration-fast">
+              <span>Inspect Live Pipeline</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          <article class="bg-surface border border-border rounded-xl p-6 shadow-sm flex flex-col justify-between gap-3 h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-body text-body-sm text-text-secondary">Job Designations</span>
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">work_outline</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span id="kpi-designations" class="font-headline text-headline-lg text-text-primary tabular-nums">—</span>
+              <span id="kpi-designations-sub" class="font-body text-label-sm text-text-secondary">&nbsp;</span>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-border rounded-xl p-6 shadow-sm flex flex-col justify-between gap-3 h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-body text-body-sm text-text-secondary">Resumes Processed</span>
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">description</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span id="kpi-screened" class="font-headline text-headline-lg text-text-primary tabular-nums">—</span>
+              <span id="kpi-screened-sub" class="font-body text-label-sm text-text-secondary">&nbsp;</span>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-border rounded-xl p-6 shadow-sm flex flex-col justify-between gap-3 h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-body text-body-sm text-text-secondary">Avg. AI Match Score</span>
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">analytics</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span id="kpi-avg" class="font-headline text-headline-lg text-text-primary tabular-nums">—</span>
+              <span class="font-body text-label-sm text-text-secondary">Best score per candidate</span>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-border rounded-xl p-6 shadow-sm flex flex-col justify-between gap-3 h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-body text-body-sm text-text-secondary">Shortlist Highlights</span>
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">verified</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span id="kpi-shortlisted" class="font-headline text-headline-lg text-text-primary tabular-nums">—</span>
+              <span id="kpi-shortlisted-sub" class="font-body text-label-sm text-text-secondary">&nbsp;</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. RECRUITER DASHBOARD & RANKED CANDIDATES ============ -->
+    <section id="dashboard" class="px-4 md:px-8 py-14 border-b border-border bg-background">
+      <div class="max-w-7xl mx-auto flex flex-col gap-6">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h2 class="font-headline text-headline-md text-text-primary">Recruiter Dashboard — Ranked Candidates</h2>
+            <p id="dash-subtitle" class="font-body text-body-sm text-text-secondary">Candidates ranked by AI match score for the selected job designation</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="relative w-64">
+              <span class="material-symbols-outlined text-body-md text-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="dash-search" type="search" placeholder="Search name or skill..." aria-label="Search ranked candidates" class="w-full bg-surface-container border border-border focus:border-primary focus:bg-surface focus:ring-1 focus:ring-primary text-text-primary placeholder:text-text-muted font-body text-body-sm rounded-lg pl-9 pr-3 py-2">
+            </div>
+            <div id="dash-chips" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by job designation"></div>
+          </div>
+        </div>
+
+        <div class="w-full overflow-x-auto bg-surface border border-border rounded-xl shadow-sm">
+          <table class="w-full text-left border-collapse min-w-[760px]">
+            <thead class="bg-surface-dim border-b border-border">
+              <tr>
+                <th scope="col" class="px-4 py-3.5 font-body text-label-sm text-text-secondary uppercase tracking-wider">Candidate</th>
+                <th scope="col" class="px-4 py-3.5 font-body text-label-sm text-text-secondary uppercase tracking-wider">Target Role</th>
+                <th scope="col" class="px-4 py-3.5 font-body text-label-sm text-text-primary uppercase tracking-wider">AI Match</th>
+                <th scope="col" class="px-4 py-3.5 font-body text-label-sm text-text-secondary uppercase tracking-wider">Skills</th>
+                <th scope="col" class="px-4 py-3.5 font-body text-label-sm text-text-secondary uppercase tracking-wider">Resume Status</th>
+                <th scope="col" class="px-4 py-3.5 text-right font-body text-label-sm text-text-secondary uppercase tracking-wider">Action</th>
+              </tr>
+            </thead>
+            <tbody id="dash-tbody" class="divide-y divide-border-subtle"></tbody>
+          </table>
+        </div>
+
+        <div class="bg-surface border border-border rounded-xl p-6 shadow-sm flex flex-col gap-3">
+          <h3 class="font-headline text-title-lg text-text-primary">Recent Activity</h3>
+          <ul id="dash-activity" class="flex flex-col gap-2"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. JOB DESIGNATION MANAGEMENT ============ -->
+    <section id="requisitions" class="px-4 md:px-8 py-14 border-b border-border bg-surface-dim">
+      <div class="max-w-7xl mx-auto flex flex-col gap-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h2 class="font-headline text-headline-md text-text-primary">Job Designations</h2>
+            <p class="font-body text-body-sm text-text-secondary">Job titles, required and preferred skills, experience and qualification requirements</p>
+          </div>
+          <button type="button" data-action="new-designation" class="inline-flex items-center gap-2 bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm px-4 py-2 rounded-lg transition-colors duration-fast">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+            <span>New Designation</span>
+          </button>
+        </div>
+        <div id="requisition-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 items-stretch"></div>
+      </div>
+    </section>
+
+    <!-- ============ 4. MULTIPLE RESUME UPLOAD & AI SCREENING ============ -->
+    <section id="screening" class="px-4 md:px-8 py-14 border-b border-border bg-background">
+      <div class="max-w-7xl mx-auto flex flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <h2 class="font-headline text-headline-md text-text-primary">AI Resume Screening Engine</h2>
+          <p class="font-body text-body-sm text-text-secondary">Upload multiple PDF, DOCX or TXT resumes. Files are stored in Google Drive, analysed, and scored against the selected job designation.</p>
+        </div>
+
+        <div class="bg-surface border border-border rounded-xl p-6 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 flex flex-col gap-4">
+            <label id="dropzone" for="resume-input" class="cursor-pointer border-2 border-dashed border-border rounded-xl p-8 bg-surface-dim flex flex-col items-center justify-center text-center gap-3 transition-colors duration-fast hover:border-primary">
+              <div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">cloud_upload</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-headline text-title-lg text-text-primary">Drop resumes here to screen</h3>
+                <p class="font-body text-body-sm text-text-secondary">PDF, DOCX or TXT • up to 10 MB each • up to 100 files per batch</p>
+              </div>
+              <span class="inline-flex items-center gap-2 bg-surface border border-border text-text-primary font-body text-body-sm px-4 py-2 rounded-lg">Browse Files</span>
+              <input id="resume-input" type="file" multiple accept=".pdf,.docx,.txt" class="sr-only">
+            </label>
+
+            <div class="flex items-center justify-between">
+              <h4 class="font-body text-body-sm text-text-primary">Upload queue (<span id="queue-count">0</span>)</h4>
+              <button type="button" data-action="clear-queue" class="font-body text-body-sm text-primary hover:text-primary-hover">Clear finished</button>
+            </div>
+            <ul id="queue-list" class="flex flex-col gap-2 max-h-80 overflow-y-auto"></ul>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <div class="flex flex-col gap-1.5">
+              <label for="target-role" class="font-body text-body-sm text-text-primary">Target Job Designation</label>
+              <select id="target-role" class="bg-surface-container border border-border rounded-lg px-3 py-2 font-body text-body-sm text-text-primary focus:border-primary focus:ring-primary"></select>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="min-threshold" class="font-body text-body-sm text-text-primary">Shortlist Highlight Threshold</label>
+              <select id="min-threshold" class="bg-surface-container border border-border rounded-lg px-3 py-2 font-body text-body-sm text-text-primary focus:border-primary focus:ring-primary">
+                <option value="85">85%+ AI Match Score</option>
+                <option value="90">90%+ AI Match Score</option>
+                <option value="80">80%+ AI Match Score</option>
+              </select>
+              <p class="font-body text-label-sm text-text-secondary">Highlights candidates in results. No candidate is rejected automatically.</p>
+            </div>
+            <button id="run-batch" type="button" data-action="run-batch" class="w-full inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm px-4 py-2.5 rounded-lg transition-colors duration-fast disabled:opacity-60 disabled:cursor-not-allowed">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">play_arrow</span>
+              <span>Run AI Scoring Batch</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="batch-results" class="flex flex-col gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ============ 5. CANDIDATE AI MATCH BREAKDOWN ============ -->
+    <section id="match-detail" class="px-4 md:px-8 py-14 border-b border-border bg-surface-dim">
+      <div class="max-w-7xl mx-auto flex flex-col gap-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h2 class="font-headline text-headline-md text-text-primary">Candidate AI Match Breakdown</h2>
+            <p class="font-body text-body-sm text-text-secondary">Transparent scoring, matched, partial and missing skills, and parsed resume evidence</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <select id="detail-candidate" aria-label="Select candidate" class="bg-surface border border-border rounded-lg px-3 py-2 font-body text-body-sm text-text-primary min-w-[220px]"></select>
+            <select id="detail-designation" aria-label="Select job designation" class="bg-surface border border-border rounded-lg px-3 py-2 font-body text-body-sm text-text-primary min-w-[220px]"></select>
+          </div>
+        </div>
+        <div id="detail-content"></div>
+      </div>
+    </section>
+
+    <!-- ============ 6. CANDIDATE COMPARISON ============ -->
+    <section id="comparison" class="px-4 md:px-8 py-14 border-b border-border bg-background">
+      <div class="max-w-7xl mx-auto flex flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <h2 class="font-headline text-headline-md text-text-primary">Candidate Comparison</h2>
+          <p class="font-body text-body-sm text-text-secondary">Select 2 to 5 processed candidates and compare their skills, experience, qualifications and match scores</p>
+        </div>
+        <div class="bg-surface border border-border rounded-xl p-6 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-8 flex flex-col gap-3">
+            <h3 class="font-body text-body-sm text-text-primary">Candidates <span id="compare-count" class="text-text-secondary">(0 selected)</span></h3>
+            <div id="compare-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-72 overflow-y-auto"></div>
+          </div>
+          <div class="lg:col-span-4 flex flex-col gap-4">
+            <div class="flex flex-col gap-1.5">
+              <label for="compare-designation" class="font-body text-body-sm text-text-primary">Job Designation</label>
+              <select id="compare-designation" class="bg-surface-container border border-border rounded-lg px-3 py-2 font-body text-body-sm text-text-primary"></select>
+            </div>
+            <button type="button" data-action="compare-run" class="w-full inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm px-4 py-2.5 rounded-lg transition-colors duration-fast">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">compare_arrows</span>
+              <span>Compare Candidates</span>
+            </button>
+          </div>
+        </div>
+        <div id="compare-result"></div>
+      </div>
+    </section>
+
+    <!-- ============ 7. CANDIDATE MANAGEMENT ============ -->
+    <section id="candidates" class="px-4 md:px-8 py-14 border-b border-border bg-surface-dim">
+      <div class="max-w-7xl mx-auto flex flex-col gap-6">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h2 class="font-headline text-headline-md text-text-primary">Candidate Management</h2>
+            <p class="font-body text-body-sm text-text-secondary">Edit extracted details, re-analyse resumes, or remove candidates</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="relative w-64">
+              <span class="material-symbols-outlined text-body-md text-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="cand-search" type="search" placeholder="Search name, email, skill..." aria-label="Search candidates" class="w-full bg-surface border border-border focus:border-primary focus:ring-1 focus:ring-primary text-text-primary font-body text-body-sm rounded-lg pl-9 pr-3 py-2">
+            </div>
+            <select id="cand-status" aria-label="Filter by status" class="bg-surface border border-border rounded-lg px-3 py-2 font-body text-body-sm text-text-primary">
+              <option value="">All statuses</option>
+              <option value="Processed">Processed</option>
+              <option value="Uploaded">Uploaded (pending)</option>
+              <option value="Failed">Failed</option>
+            </select>
+          </div>
+        </div>
+        <div class="w-full overflow-x-auto bg-surface border border-border rounded-xl shadow-sm">
+          <table class="w-full text-left border-collapse min-w-[860px]">
+            <thead class="bg-surface-dim border-b border-border">
+              <tr>
+                <th class="px-4 py-3.5 font-body text-label-sm text-text-secondary uppercase tracking-wider">Name</th>
+                <th class="px-4 py-3.5 font-body text-label-sm text-text-secondary uppercase tracking-wider">Contact</th>
+                <th class="px-4 py-3.5 font-body text-label-sm text-text-secondary uppercase tracking-wider">Experience</th>
+                <th class="px-4 py-3.5 font-body text-label-sm text-text-secondary uppercase tracking-wider">Skills</th>
+                <th class="px-4 py-3.5 font-body text-label-sm text-text-secondary uppercase tracking-wider">Status</th>
+                <th class="px-4 py-3.5 text-right font-body text-label-sm text-text-secondary uppercase tracking-wider">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="cand-tbody" class="divide-y divide-border-subtle"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 8. REPORTS & RECRUITMENT ANALYTICS ============ -->
+    <section id="analytics" class="px-4 md:px-8 py-14 bg-background">
+      <div class="max-w-7xl mx-auto flex flex-col gap-6">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h2 class="font-headline text-headline-md text-text-primary">Reports &amp; Recruitment Analytics</h2>
+            <p class="font-body text-body-sm text-text-secondary">Pipeline health, score distribution, common skill gaps and exportable reports</p>
+          </div>
+          <button type="button" data-action="export-candidates" class="inline-flex items-center gap-2 bg-surface border border-border hover:bg-surface-container text-text-primary font-body text-body-sm px-4 py-2 rounded-lg transition-colors duration-fast">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>
+            <span>Export All Candidates (CSV)</span>
+          </button>
+        </div>
+
+        <div id="analytics-kpis" class="grid grid-cols-2 lg:grid-cols-6 gap-4"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div class="lg:col-span-7 bg-surface border border-border rounded-xl p-6 shadow-sm flex flex-col gap-4">
+            <h3 class="font-headline text-title-lg text-text-primary">Hiring Funnel Conversion</h3>
+            <div id="funnel-bars" class="flex flex-col gap-3"></div>
+          </div>
+          <div class="lg:col-span-5 bg-surface border border-border rounded-xl p-6 shadow-sm flex flex-col gap-4">
+            <h3 class="font-headline text-title-lg text-text-primary">Recent Activity Log</h3>
+            <ul id="activity-list" class="flex flex-col gap-2 max-h-80 overflow-y-auto"></ul>
+          </div>
+        </div>
+
+        <div class="bg-surface border border-border rounded-xl p-6 shadow-sm flex flex-col gap-5">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div class="flex flex-col gap-1.5">
+              <h3 class="font-headline text-title-lg text-text-primary">Designation-wise Report</h3>
+              <select id="report-designation" aria-label="Select designation for report" class="bg-surface-container border border-border rounded-lg px-3 py-2 font-body text-body-sm text-text-primary min-w-[260px]"></select>
+            </div>
+            <button type="button" data-action="export-designation" class="inline-flex items-center gap-2 bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm px-4 py-2 rounded-lg transition-colors duration-fast">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>
+              <span>Export Designation Report (CSV)</span>
+            </button>
+          </div>
+          <div id="report-content"></div>
+        </div>
+
+        <div id="candidate-report-box"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="bg-neutral text-on-primary px-4 md:px-8 py-8">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">auto_awesome</span>
+        <span class="font-headline text-title-lg text-on-primary">TalentMatch AI</span>
+      </div>
+      <span class="font-body text-body-sm text-text-muted">AI-Powered Resume Screening &amp; Candidate Matching Platform</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ============ MODALS ============ -->
+<div id="designation-modal" class="modal fixed inset-0 z-50 bg-neutral/60 flex items-center justify-center p-4" hidden>
+  <div class="bg-surface rounded-xl border border-border shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6">
+    <div class="flex items-center justify-between mb-4">
+      <h3 id="designation-modal-title" class="font-headline text-title-lg text-text-primary">New Job Designation</h3>
+      <button type="button" data-close="designation-modal" class="text-text-secondary hover:text-text-primary" aria-label="Close"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <form id="designation-form" class="flex flex-col gap-4" novalidate>
+      <input type="hidden" id="d-id">
+      <div class="flex flex-col gap-1.5">
+        <label for="d-title" class="font-body text-body-sm text-text-primary">Job title *</label>
+        <input id="d-title" type="text" maxlength="120" class="bg-surface-container border border-border rounded-lg px-3 py-2 font-body text-body-sm" placeholder="e.g. Senior Backend Engineer">
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <label for="d-description" class="font-body text-body-sm text-text-primary">Job description</label>
+        <textarea id="d-description" rows="3" maxlength="5000" class="bg-surface-container border border-border rounded-lg px-3 py-2 font-body text-body-sm"></textarea>
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <label for="d-required" class="font-body text-body-sm text-text-primary">Required skills * <span class="text-text-secondary">(comma separated)</span></label>
+        <input id="d-required" type="text" class="bg-surface-container border border-border rounded-lg px-3 py-2 font-body text-body-sm" placeholder="Golang, Kubernetes, Kafka">
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <label for="d-preferred" class="font-body text-body-sm text-text-primary">Preferred skills <span class="text-text-secondary">(comma separated)</span></label>
+        <input id="d-preferred" type="text" class="bg-surface-container border border-border rounded-lg px-3 py-2 font-body text-body-sm" placeholder="GraphQL, Terraform">
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="flex flex-col gap-1.5">
+          <label for="d-experience" class="font-body text-body-sm text-text-primary">Minimum experience (years)</label>
+          <input id="d-experience" type="number" min="0" max="50" step="1" value="0" class="bg-surface-container border border-border rounded-lg px-3 py-2 font-body text-body-sm">
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label for="d-education" class="font-body text-body-sm text-text-primary">Educational qualification</label>
+          <input id="d-education" type="text" maxlength="300" class="bg-surface-container border border-border rounded-lg px-3 py-2 font-body text-body-sm" placeholder="e.g. Bachelor in Computer Science">
+        </div>
+      </div>
+      <p id="d-error" class="font-body text-body-sm text-error" hidden></p>
+      <div class="flex justify-end gap-3 pt-2">
+        <button type="button" data-close="designation-modal" class="px-4 py-2 rounded-lg border border-border font-body text-body-sm hover:bg-surface-container">Cancel</button>
+        <button type="submit" class="px-4 py-2 rounded-lg bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm">Save designation</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="candidate-modal" class="modal fixed inset-0 z-50 bg-neutral/60 flex items-center justify-center p-4" hidden>
+  <div class="bg-surface rounded-xl border border-border shadow-xl w-full max-w-3xl max-h-[90vh] overflow-y-auto p-6">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="font-headline text-title-lg text-text-primary">Edit Candidate</h3>
+      <button type="button" data-close="candidate-modal" class="text-text-secondary hover:text-text-primary" aria-label="Close"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <form id="candidate-form" class="grid grid-cols-1 md:grid-cols-2 gap-4" novalidate>
+      <input type="hidden" id="c-id">
+      <div class="flex flex-col gap-1.5">
+        <label for="c-name" class="font-body text-body-sm">Full name *</label>
+        <input id="c-name" type="text" maxlength="120" class="bg-surface-container border border-border rounded-lg px-3 py-2 font-body text-body-sm">
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <label for="c-email" class="font-body text-body-sm">Email</label>
+        <input id="c-email" type="email" class="bg-surface-container border border-border rounded-lg px-3 py-2 font-body text-body-sm">
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <label for="c-phone" class="font-body text-body-sm">Contact number</label>
+        <input id="c-phone" type="text" maxlength="30" class="bg-surface-container border border-border rounded-lg px-3 py-2 font-body text-body-sm">
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <label for="c-exp-years" class="font-body text-body-sm">Experience (years)</label>
+        <input id="c-exp-years" type="number" min="0" max="50" step="1" class="bg-surface-container border border-border rounded-lg px-3 py-2 font-body text-body-sm">
+      </div>
+      <div class="flex flex-col gap-1.5 md:col-span-2">
+        <label for="c-skills" class="font-body text-body-sm">Skills <span class="text-text-secondary">(comma separated)</span></label>
+        <input id="c-skills" type="text" class="bg-surface-container border border-border rounded-lg px-3 py-2 font-body text-body-sm">
+      </div>
+      <div class="flex flex-col gap-1.5 md:col-span-2">
+        <label for="c-education" class="font-body text-body-sm">Education</label>
+        <textarea id="c-education" rows="2" class="bg-surface-container border border-border rounded-lg px-3 py-2 font-body text-body-sm"></textarea>
+      </div>
+      <div class="flex flex-col gap-1.5 md:col-span-2">
+        <label for="c-experience" class="font-body text-body-sm">Experience</label>
+        <textarea id="c-experience" rows="3" class="bg-surface-container border border-border rounded-lg px-3 py-2 font-body text-body-sm"></textarea>
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <label for="c-projects" class="font-body text-body-sm">Projects</label>
+        <textarea id="c-projects" rows="3" class="bg-surface-container border border-border rounded-lg px-3 py-2 font-body text-body-sm"></textarea>
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <label for="c-internships" class="font-body text-body-sm">Internships</label>
+        <textarea id="c-internships" rows="3" class="bg-surface-container border border-border rounded-lg px-3 py-2 font-body text-body-sm"></textarea>
+      </div>
+      <div class="flex flex-col gap-1.5 md:col-span-2">
+        <label for="c-certifications" class="font-body text-body-sm">Certifications</label>
+        <textarea id="c-certifications" rows="2" class="bg-surface-container border border-border rounded-lg px-3 py-2 font-body text-body-sm"></textarea>
+      </div>
+      <p id="c-error" class="md:col-span-2 font-body text-body-sm text-error" hidden></p>
+      <div class="md:col-span-2 flex justify-end gap-3 pt-2">
+        <button type="button" data-close="candidate-modal" class="px-4 py-2 rounded-lg border border-border font-body text-body-sm hover:bg-surface-container">Cancel</button>
+        <button type="submit" class="px-4 py-2 rounded-lg bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm">Save changes</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="confirm-modal" class="modal fixed inset-0 z-[60] bg-neutral/60 flex items-center justify-center p-4" hidden>
+  <div class="bg-surface rounded-xl border border-border shadow-xl w-full max-w-md p-6 flex flex-col gap-5">
+    <h3 class="font-headline text-title-lg text-text-primary">Please confirm</h3>
+    <p id="confirm-text" class="font-body text-body-sm text-text-secondary"></p>
+    <div class="flex justify-end gap-3">
+      <button id="confirm-no" type="button" class="px-4 py-2 rounded-lg border border-border font-body text-body-sm hover:bg-surface-container">Cancel</button>
+      <button id="confirm-yes" type="button" class="px-4 py-2 rounded-lg bg-error text-on-primary font-body text-body-sm">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div id="loading" class="fixed inset-0 z-[70] bg-neutral/40 flex items-center justify-center" hidden>
+  <div class="bg-surface rounded-xl shadow-xl px-8 py-6 flex flex-col items-center gap-4">
+    <div class="spinner" aria-hidden="true"></div>
+    <p id="loading-text" class="font-body text-body-sm text-text-primary">Working…</p>
+  </div>
+</div>
+
+<div id="toasts" class="fixed bottom-4 right-4 z-[80] flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] sm:w-auto" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ------------------------------------------------------------------
+  // HELPERS
+  // ------------------------------------------------------------------
+  var $ = function (id) { return document.getElementById(id); };
+  var MAX_FILE_BYTES = 10 * 1024 * 1024;
+  var MAX_QUEUE = 100;
+
+  function esc(v) {
+    return String(v === null || v === undefined ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function pct(n) {
+    var v = Number(n) || 0;
+    return (Math.round(v * 10) / 10) + '%';
+  }
+
+  function scoreBadge(score) {
+    var cls = score >= 85 ? 'bg-success text-on-surface' : (score >= 70 ? 'bg-accent text-on-surface' : 'bg-surface-container text-text-primary');
+    return '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-body text-label-sm tabular-nums ' + cls + '">' + pct(score) + '</span>';
+  }
+
+  function statusBadge(status) {
+    var cls = status === 'Processed' ? 'bg-success/20 text-text-primary'
+      : status === 'Failed' ? 'bg-error/20 text-text-primary'
+      : 'bg-surface-container text-text-secondary';
+    return '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-body text-label-sm ' + cls + '">' + esc(status || 'Unknown') + '</span>';
+  }
+
+  function chip(text, cls) {
+    return '<span class="px-2 py-0.5 rounded font-body text-label-sm ' + cls + '">' + esc(text) + '</span>';
+  }
+
+  function emptyRow(colspan, text) {
+    return '<tr><td colspan="' + colspan + '" class="px-4 py-8 text-center font-body text-body-sm text-text-secondary">' + esc(text) + '</td></tr>';
+  }
+
+  function fillSelect(id, items, selected, placeholder) {
+    var sel = $(id);
+    if (!sel) return;
+    if (!items.length) {
+      sel.innerHTML = '<option value="">' + esc(placeholder || 'No options') + '</option>';
+      return;
+    }
+    sel.innerHTML = items.map(function (i) {
+      return '<option value="' + esc(i.value) + '"' + (i.value === selected ? ' selected' : '') + '>' + esc(i.label) + '</option>';
+    }).join('');
+    if (selected && items.some(function (i) { return i.value === selected; })) sel.value = selected;
+  }
+
+  // ------------------------------------------------------------------
+  // BACKEND CALLS (google.script.run) — each returns the backend data or throws
+  // ------------------------------------------------------------------
+  function call(fnName) {
+    var args = Array.prototype.slice.call(arguments, 1);
+    return new Promise(function (resolve, reject) {
+      if (!(window.google && google.script && google.script.run)) {
+        reject(new Error('Backend not connected. Open TalentMatch AI from your deployed Apps Script Web App URL.'));
+        return;
+      }
+      var runner = google.script.run
+        .withSuccessHandler(function (res) {
+          if (res && res.success) resolve(res.data);
+          else reject(new Error((res && res.message) || 'The request failed.'));
+        })
+        .withFailureHandler(function (err) {
+          reject(new Error(err && err.message ? err.message : String(err)));
+        });
+      runner[fnName].apply(runner, args);
+    });
+  }
+
+  // ------------------------------------------------------------------
+  // UI FEEDBACK: loading, toasts, modals, confirm
+  // ------------------------------------------------------------------
+  var loadingCount = 0;
+  function showLoading(msg) {
+    loadingCount++;
+    $('loading-text').textContent = msg || 'Working…';
+    $('loading').hidden = false;
+  }
+  function hideLoading() {
+    loadingCount = Math.max(0, loadingCount - 1);
+    if (loadingCount === 0) $('loading').hidden = true;
+  }
+
+  async function run(msg, fn) {
+    showLoading(msg);
+    try {
+      return await fn();
+    } catch (e) {
+      toast(e.message || String(e), 'error');
+      return undefined;
+    } finally {
+      hideLoading();
+    }
+  }
+
+  function toast(msg, type) {
+    var el = document.createElement('div');
+    el.className = 'toast-in px-4 py-3 rounded-lg shadow-lg font-body text-body-sm text-on-primary ' +
+      (type === 'error' ? 'bg-error' : 'bg-neutral');
+    el.setAttribute('role', type === 'error' ? 'alert' : 'status');
+    el.textContent = msg;
+    $('toasts').appendChild(el);
+    setTimeout(function () { el.remove(); }, 4500);
+  }
+
+  function openModal(id) {
+    $(id).hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    $(id).hidden = true;
+    if (!document.querySelector('.modal:not([hidden])')) document.body.style.overflow = '';
+  }
+
+  function confirmDialog(message) {
+    return new Promise(function (resolve) {
+      $('confirm-text').textContent = message;
+      openModal('confirm-modal');
+      function done(v) {
+        $('confirm-yes').onclick = null;
+        $('confirm-no').onclick = null;
+        closeModal('confirm-modal');
+        resolve(v);
+      }
+      $('confirm-yes').onclick = function () { done(true); };
+      $('confirm-no').onclick = function () { done(false); };
+    });
+  }
+
+  function downloadCsv(fileName, csv) {
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  // ------------------------------------------------------------------
+  // STATE
+  // ------------------------------------------------------------------
+  var state = {
+    stats: null,
+    designations: [],
+    designationStats: {},
+    dashDesignation: '',
+    dashCandidates: [],
+    allCandidates: [],
+    queue: [],
+    detailCandidateId: null,
+    detailDesignationId: null,
+    detail: null,
+    recs: [],
+    batchRunning: false
+  };
+
+  // ------------------------------------------------------------------
+  // LOADERS
+  // ------------------------------------------------------------------
+  async function loadStats() {
+    state.stats = await call('getDashboardStats');
+    renderKpis();
+    renderFunnel();
+    renderActivity();
+  }
+
+  async function loadDesignations() {
+    state.designations = await call('getDesignations');
+    var stats = await Promise.all(state.designations.map(function (d) {
+      return call('getMatchingResults', d.designationId).catch(function () { return []; });
+    }));
+    state.designationStats = {};
+    state.designations.forEach(function (d, i) {
+      var rows = stats[i] || [];
+      var avg = rows.length ? rows.reduce(function (t, m) { return t + m.matchScore; }, 0) / rows.length : 0;
+      state.designationStats[d.designationId] = { count: rows.length, avg: avg };
+    });
+    if (state.dashDesignation && !state.designations.some(function (d) { return d.designationId === state.dashDesignation; })) {
+      state.dashDesignation = '';
+    }
+    renderRequisitions();
+    renderSelects();
+    renderDesignationChips();
+  }
+
+  async function loadDashboardCandidates() {
+    state.dashCandidates = await call('getCandidates', { designationId: state.dashDesignation || '' });
+    renderDashTable();
+  }
+
+  async function loadAllCandidates() {
+    state.allCandidates = await call('getCandidates', {});
+    renderCandidateTable();
+    renderCompareOptions();
+    renderDetailCandidateSelect();
+  }
+
+  async function reloadCandidateData() {
+    await Promise.all([loadAllCandidates(), loadDashboardCandidates(), loadStats(), loadDesignations()]);
+    if (state.detailCandidateId) {
+      var still = state.allCandidates.some(function (c) { return c.candidateId === state.detailCandidateId; });
+      if (still) await openDetail(state.detailCandidateId, false);
+      else { state.detailCandidateId = null; state.detail = null; renderDetail(); }
+    }
+  }
+
+  // ------------------------------------------------------------------
+  // RENDERERS — HERO / KPIs / FUNNEL / ACTIVITY
+  // ------------------------------------------------------------------
+  function renderKpis() {
+    var s = state.stats;
+    if (!s) return;
+    $('kpi-designations').textContent = s.totalDesignations;
+    $('kpi-designations-sub').textContent = s.totalCandidates + ' candidates total';
+    $('kpi-screened').textContent = s.processedResumes;
+    $('kpi-screened-sub').textContent = s.pendingResumes + ' pending • ' + s.failedResumes + ' failed';
+    $('kpi-avg').textContent = pct(s.averageMatchScore);
+    $('kpi-shortlisted').textContent = s.funnel.shortlisted;
+    $('kpi-shortlisted-sub').textContent = 'At ' + s.funnel.shortlistThreshold + '%+ match';
+    $('dash-subtitle').textContent = 'Ranking ' + s.totalCandidates + ' candidate(s) by AI match score' +
+      (state.dashDesignation ? ' for the selected designation' : '');
+
+    var k = [
+      ['Total candidates', s.totalCandidates],
+      ['Processed', s.processedResumes],
+      ['Pending', s.pendingResumes],
+      ['Failed', s.failedResumes],
+      ['Designations', s.totalDesignations],
+      ['Avg. match', pct(s.averageMatchScore)]
+    ];
+    $('analytics-kpis').innerHTML = k.map(function (x) {
+      return '<div class="p-4 rounded-lg bg-surface border border-border shadow-sm flex flex-col gap-1">' +
+        '<span class="font-body text-label-sm text-text-secondary">' + esc(x[0]) + '</span>' +
+        '<span class="font-headline text-headline-sm text-text-primary tabular-nums">' + esc(x[1]) + '</span></div>';
+    }).join('');
+  }
+
+  function renderFunnel() {
+    var s = state.stats;
+    if (!s) return;
+    var base = s.processedResumes || 0;
+    var rows = [
+      ['Resumes processed', base],
+      ['Scored at ' + s.funnel.screenThreshold + '%+ match', s.funnel.scoredAtScreenThreshold],
+      ['Shortlist highlights (' + s.funnel.shortlistThreshold + '%+)', s.funnel.shortlisted]
+    ];
+    $('funnel-bars').innerHTML = rows.map(function (r) {
+      var w = base ? Math.round((r[1] / base) * 100) : 0;
+      return '<div class="flex flex-col gap-1">' +
+        '<div class="flex items-center justify-between font-body text-body-sm">' +
+        '<span class="text-text-primary">' + esc(r[0]) + '</span>' +
+        '<span class="tabular-nums text-text-secondary">' + r[1] + ' (' + w + '%)</span></div>' +
+        '<div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">' +
+        '<div class="bar-fill h-full bg-primary rounded-full" style="width:' + w + '%"></div></div></div>';
+    }).join('') + (base ? '' : '<p class="font-body text-body-sm text-text-secondary">Process resumes to see the funnel.</p>');
+  }
+
+  function renderActivity() {
+    var list = (state.stats && state.stats.recentActivities) || [];
+    var html = list.length ? list.map(function (a) {
+      return '<li class="flex flex-col gap-0.5 border-b border-border-subtle pb-2">' +
+        '<span class="font-body text-body-sm text-text-primary">' + esc(a.type) + ': ' + esc(a.subject) + '</span>' +
+        '<span class="font-body text-label-sm text-text-secondary">' + esc(a.message) + ' • ' + esc(a.createdAt) + '</span></li>';
+    }).join('') : '<li class="font-body text-body-sm text-text-secondary">No activity yet.</li>';
+    $('dash-activity').innerHTML = html;
+    $('activity-list').innerHTML = html;
+  }
+
+  // ------------------------------------------------------------------
+  // RENDERERS — DASHBOARD TABLE & CHIPS
+  // ------------------------------------------------------------------
+  function renderDesignationChips() {
+    var chips = [{ id: '', title: 'All Designations' }].concat(state.designations.map(function (d) {
+      return { id: d.designationId, title: d.title };
+    }));
+    $('dash-chips').innerHTML = chips.map(function (c) {
+      var active = state.dashDesignation === c.id;
+      var cls = active ? 'bg-primary text-on-primary'
+        : 'bg-surface border border-border text-text-secondary hover:text-text-primary';
+      return '<button type="button" data-action="dash-chip" data-id="' + esc(c.id) + '" class="px-3 py-1.5 rounded-lg font-body text-label-sm ' + cls + '">' + esc(c.title) + '</button>';
+    }).join('');
+  }
+
+  function renderDashTable() {
+    var q = ($('dash-search').value || '').trim().toLowerCase();
+    var rows = state.dashCandidates.filter(function (c) {
+      if (!q) return true;
+      return (c.name + ' ' + c.skills.join(' ')).toLowerCase().indexOf(q) !== -1;
+    });
+    var tbody = $('dash-tbody');
+    if (!rows.length) {
+      tbody.innerHTML = emptyRow(6, state.dashCandidates.length
+        ? 'No candidates match your search.'
+        : 'No candidates yet. Upload resumes in the AI Resume Screening section.');
+    } else {
+      tbody.innerHTML = rows.map(function (c) {
+        var skills = c.skills.slice(0, 4).map(function (s) {
+          return chip(s, 'bg-surface-container text-text-primary');
+        }).join(' ') + (c.skills.length > 4 ? ' ' + chip('+' + (c.skills.length - 4), 'bg-surface-container text-text-secondary') : '');
+        return '<tr class="hover:bg-surface-dim transition-colors duration-fast">' +
+          '<td class="px-4 py-4"><div class="flex flex-col">' +
+          '<span class="font-body text-body-sm text-text-primary">' + esc(c.name) + '</span>' +
+          '<span class="font-body text-label-sm text-text-secondary">' + esc(c.experienceYears) + ' yrs • ' + esc(c.email || 'No email') + '</span></div></td>' +
+          '<td class="px-4 py-4 font-body text-body-sm text-text-primary">' + esc(c.designationTitle || '—') + '</td>' +
+          '<td class="px-4 py-4">' + (c.matchScore === null ? '<span class="font-body text-label-sm text-text-secondary">Not scored</span>' : scoreBadge(c.matchScore)) + '</td>' +
+          '<td class="px-4 py-4"><div class="flex flex-wrap gap-1.5">' + (skills || '<span class="text-label-sm text-text-secondary">None detected</span>') + '</div></td>' +
+          '<td class="px-4 py-4">' + statusBadge(c.status) + '</td>' +
+          '<td class="px-4 py-4 text-right"><button type="button" data-action="inspect" data-id="' + esc(c.candidateId) + '" class="font-body text-body-sm text-primary hover:text-primary-hover">Inspect</button></td>' +
+          '</tr>';
+      }).join('');
+    }
+    $('dash-subtitle').textContent = 'Ranking ' + (state.stats ? state.stats.totalCandidates : 0) +
+      ' candidate(s) by AI match score' + (state.dashDesignation ? ' for the selected designation' : '');
+  }
+
+  // ------------------------------------------------------------------
+  // RENDERERS — JOB DESIGNATIONS
+  // ------------------------------------------------------------------
+  function renderRequisitions() {
+    var grid = $('requisition-grid');
+    if (!state.designations.length) {
+      grid.innerHTML = '<div class="md:col-span-2 xl:col-span-3 bg-surface border border-dashed border-border rounded-xl p-10 flex flex-col items-center gap-3 text-center">' +
+        '<p class="font-body text-body-md text-text-secondary">No job designations yet.</p>' +
+        '<button type="button" data-action="new-designation" class="px-4 py-2 rounded-lg bg-primary text-on-primary font-body text-body-sm">Create your first designation</button></div>';
+      return;
+    }
+    grid.innerHTML = state.designations.map(function (d) {
+      var st = state.designationStats[d.designationId] || { count: 0, avg: 0 };
+      var req = d.requiredSkills.map(function (s) { return chip(s, 'bg-surface-container text-text-primary'); }).join(' ');
+      var pref = d.preferredSkills.map(function (s) { return chip(s, 'border border-border text-text-secondary'); }).join(' ');
+      return '<article class="bg-surface border border-border rounded-xl p-6 shadow-sm flex flex-col justify-between gap-4 h-full">' +
+        '<div class="flex flex-col gap-3">' +
+        '<header class="flex flex-col gap-1"><h3 class="font-title text-title-lg text-text-primary">' + esc(d.title) + '</h3>' +
+        '<p class="font-body text-body-sm text-text-secondary">' + (d.minExperienceYears ? esc(d.minExperienceYears) + '+ yrs experience' : 'No minimum experience') +
+        (d.educationRequirement ? ' • ' + esc(d.educationRequirement) : '') + '</p></header>' +
+        (d.description ? '<p class="font-body text-body-sm text-text-secondary line-clamp-3">' + esc(d.description) + '</p>' : '') +
+        '<div><p class="font-body text-label-sm text-text-secondary mb-1">Required</p><div class="flex flex-wrap gap-1.5">' + req + '</div></div>' +
+        (d.preferredSkills.length ? '<div><p class="font-body text-label-sm text-text-secondary mb-1">Preferred</p><div class="flex flex-wrap gap-1.5">' + pref + '</div></div>' : '') +
+        '</div>' +
+        '<footer class="pt-3 border-t border-border-subtle flex items-center justify-between font-body text-body-sm">' +
+        '<span class="text-text-secondary tabular-nums">' + st.count + ' scored</span>' +
+        '<span class="text-primary tabular-nums">Avg ' + pct(st.avg) + '</span></footer>' +
+        '<div class="flex flex-wrap gap-2">' +
+        '<button type="button" data-action="use-designation" data-id="' + esc(d.designationId) + '" class="flex-1 px-3 py-2 rounded-lg bg-primary text-on-primary font-body text-label-sm">Screen resumes</button>' +
+        '<button type="button" data-action="edit-designation" data-id="' + esc(d.designationId) + '" class="px-3 py-2 rounded-lg border border-border font-body text-label-sm hover:bg-surface-container">Edit</button>' +
+        '<button type="button" data-action="delete-designation" data-id="' + esc(d.designationId) + '" class="px-3 py-2 rounded-lg border border-border font-body text-label-sm text-error hover:bg-surface-container">Delete</button>' +
+        '</div></article>';
+    }).join('');
+  }
+
+  function designationOptions() {
+    return state.designations.map(function (d) { return { value: d.designationId, label: d.title }; });
+  }
+
+  function renderSelects() {
+    var none = 'Create a job designation first';
+    fillSelect('target-role', designationOptions(), $('target-role').value, none);
+    fillSelect('compare-designation', designationOptions(), $('compare-designation').value, none);
+    fillSelect('report-designation', designationOptions(), $('report-designation').value, none);
+  }
+
+  function openDesignationForm(id) {
+    var d = id ? state.designations.find(function (x) { return x.designationId === id; }) : null;
+    $('designation-modal-title').textContent = d ? 'Edit Job Designation' : 'New Job Designation';
+    $('d-id').value = d ? d.designationId : '';
+    $('d-title').value = d ? d.title : '';
+    $('d-description').value = d ? d.description : '';
+    $('d-required').value = d ? d.requiredSkills.join(', ') : '';
+    $('d-preferred').value = d ? d.preferredSkills.join(', ') : '';
+    $('d-experience').value = d ? d.minExperienceYears : 0;
+    $('d-education').value = d ? d.educationRequirement : '';
+    $('d-error').hidden = true;
+    openModal('designation-modal');
+    $('d-title').focus();
+  }
+
+  async function saveDesignationForm(e) {
+    e.preventDefault();
+    var errEl = $('d-error');
+    var title = $('d-title').value.trim();
+    var required = $('d-required').value.trim();
+    var exp = $('d-experience').value === '' ? 0 : Number($('d-experience').value);
+    var error = '';
+    if (!title) error = 'Job title is required.';
+    else if (!required) error = 'Add at least one required skill.';
+    else if (isNaN(exp) || exp < 0 || exp > 50) error = 'Minimum experience must be between 0 and 50 years.';
+    if (error) { errEl.textContent = error; errEl.hidden = false; return; }
+    errEl.hidden = true;
+
+    var payload = {
+      title: title,
+      description: $('d-description').value.trim(),
+      requiredSkills: required,
+      preferredSkills: $('d-preferred').value.trim(),
+      minExperienceYears: exp,
+      educationRequirement: $('d-education').value.trim()
+    };
+    if ($('d-id').value) payload.designationId = $('d-id').value;
+
+    var res = await run('Saving job designation…', function () { return call('saveDesignation', payload); });
+    if (res) {
+      toast('Job designation saved.');
+      closeModal('designation-modal');
+      await Promise.all([loadDesignations(), loadStats()]);
+    }
+  }
+
+  // ------------------------------------------------------------------
+  // RENDERERS — CANDIDATE MANAGEMENT
+  // ------------------------------------------------------------------
+  function renderCandidateTable() {
+    var q = ($('cand-search').value || '').trim().toLowerCase();
+    var status = $('cand-status').value;
+    var rows = state.allCandidates.filter(function (c) {
+      if (status && c.status !== status) return false;
+      if (!q) return true;
+      return [c.name, c.email, c.skills.join(' ')].join(' ').toLowerCase().indexOf(q) !== -1;
+    });
+    if (!rows.length) {
+      $('cand-tbody').innerHTML = emptyRow(6, state.allCandidates.length ? 'No candidates match the filters.' : 'No candidates yet.');
+      return;
+    }
+    $('cand-tbody').innerHTML = rows.map(function (c) {
+      var skills = c.skills.slice(0, 3).map(function (s) { return chip(s, 'bg-surface-container text-text-primary'); }).join(' ');
+      return '<tr class="hover:bg-surface-dim transition-colors duration-fast">' +
+        '<td class="px-4 py-4 font-body text-body-sm text-text-primary">' + esc(c.name) +
+        (c.errorMessage ? '<p class="font-body text-label-sm text-error mt-1">' + esc(c.errorMessage) + '</p>' : '') + '</td>' +
+        '<td class="px-4 py-4 font-body text-body-sm text-text-secondary"><div>' + esc(c.email || '—') + '</div><div>' + esc(c.phone || '') + '</div></td>' +
+        '<td class="px-4 py-4 font-body text-body-sm tabular-nums">' + esc(c.experienceYears) + ' yrs</td>' +
+        '<td class="px-4 py-4"><div class="flex flex-wrap gap-1.5">' + (skills || '<span class="text-label-sm text-text-secondary">None</span>') + '</div></td>' +
+        '<td class="px-4 py-4">' + statusBadge(c.status) + '</td>' +
+        '<td class="px-4 py-4"><div class="flex justify-end gap-3 font-body text-body-sm whitespace-nowrap">' +
+        '<button type="button" data-action="inspect" data-id="' + esc(c.candidateId) + '" class="text-primary hover:text-primary-hover">Inspect</button>' +
+        '<button type="button" data-action="edit-candidate" data-id="' + esc(c.candidateId) + '" class="text-text-primary hover:text-primary">Edit</button>' +
+        '<button type="button" data-action="reprocess-candidate" data-id="' + esc(c.candidateId) + '" class="text-text-primary hover:text-primary">Re-analyse</button>' +
+        '<button type="button" data-action="delete-candidate" data-id="' + esc(c.candidateId) + '" class="text-error hover:opacity-80">Delete</button>' +
+        '</div></td></tr>';
+    }).join('');
+  }
+
+  function openCandidateEdit(id) {
+    var c = state.allCandidates.find(function (x) { return x.candidateId === id; });
+    if (!c) return toast('Candidate not found. Refresh and try again.', 'error');
+    $('c-id').value = c.candidateId;
+    $('c-name').value = c.name;
+    $('c-email').value = c.email;
+    $('c-phone').value = c.phone;
+    $('c-exp-years').value = c.experienceYears;
+    $('c-skills').value = c.skills.join(', ');
+    $('c-education').value = c.education;
+    $('c-experience').value = c.experience.join('\n');
+    $('c-projects').value = c.projects.join('\n');
+    $('c-internships').value = c.internships.join('\n');
+    $('c-certifications').value = c.certifications.join('\n');
+    $('c-error').hidden = true;
+    openModal('candidate-modal');
+    $('c-name').focus();
+  }
+
+  async function saveCandidateForm(e) {
+    e.preventDefault();
+    var errEl = $('c-error');
+    var name = $('c-name').value.trim();
+    var email = $('c-email').value.trim();
+    var exp = $('c-exp-years').value === '' ? 0 : Number($('c-exp-years').value);
+    var error = '';
+    if (!name) error = 'Name is required.';
+    else if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) error = 'Email address is not valid.';
+    else if (isNaN(exp) || exp < 0 || exp > 50) error = 'Experience must be between 0 and 50 years.';
+    if (error) { errEl.textContent = error; errEl.hidden = false; return; }
+    errEl.hidden = true;
+
+    var id = $('c-id').value;
+    var updates = {
+      name: name,
+      email: email,
+      phone: $('c-phone').value.trim(),
+      experienceYears: exp,
+      skills: $('c-skills').value.trim(),
+      education: $('c-education').value.trim(),
+      experience: $('c-experience').value.trim(),
+      projects: $('c-projects').value.trim(),
+      internships: $('c-internships').value.trim(),
+      certifications: $('c-certifications').value.trim()
+    };
+    var res = await run('Saving candidate…', function () { return call('updateCandidate', id, updates); });
+    if (res) {
+      toast('Candidate updated.');
+      closeModal('candidate-modal');
+      await reloadCandidateData();
+    }
+  }
+
+  // ------------------------------------------------------------------
+  // RENDERERS — CANDIDATE MATCH DETAIL
+  // ------------------------------------------------------------------
+  function renderDetailCandidateSelect() {
+    var items = state.allCandidates.map(function (c) { return { value: c.candidateId, label: c.name + ' (' + c.status + ')' }; });
+    fillSelect('detail-candidate', items, state.detailCandidateId, 'No candidates yet');
+  }
+
+  async function openDetail(id, scroll) {
+    if (!id) return;
+    state.detailCandidateId = id;
+    $('detail-candidate').value = id;
+    var data = await run('Loading candidate analysis…', function () {
+      return Promise.all([call('getCandidateDetails', id), call('getRecommendedDesignations', id)]);
+    });
+    if (!data) return;
+    state.detail = data[0];
+    state.recs = data[1] || [];
+    var stillValid = state.recs.some(function (r) { return r.designationId === state.detailDesignationId; });
+    if (!stillValid) {
+      state.detailDesignationId = state.recs.length ? state.recs[0].designationId : null;
+    }
+    renderDetail();
+    if (scroll !== false) $('match-detail').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function barRow(label, value) {
+    var v = Math.max(0, Math.min(100, Number(value) || 0));
+    return '<div class="flex flex-col gap-1.5"><div class="flex items-center justify-between font-body text-body-sm">' +
+      '<span class="text-text-primary">' + esc(label) + '</span><span class="text-primary tabular-nums">' + pct(v) + '</span></div>' +
+      '<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden"><div class="bar-fill h-full bg-primary rounded-full" style="width:' + v + '%"></div></div></div>';
+  }
+
+  function skillChips(list, cls, label) {
+    if (!list || !list.length) return '<span class="font-body text-body-sm text-text-secondary">None</span>';
+    return list.map(function (s) {
+      return '<span class="px-2.5 py-1 rounded-lg font-body text-label-sm ' + cls + '">' + esc(s) + (label ? ' (' + label + ')' : '') + '</span>';
+    }).join('');
+  }
+
+  function renderDetail() {
+    var box = $('detail-content');
+    if (!state.detail) {
+      box.innerHTML = '<div class="bg-surface border border-dashed border-border rounded-xl p-10 text-center font-body text-body-sm text-text-secondary">' +
+        'Select a candidate above or click <strong>Inspect</strong> in the dashboard to see their AI match breakdown.</div>';
+      fillSelect('detail-designation', [], null, 'No designations');
+      return;
+    }
+
+    var c = state.detail.candidate;
+    var stored = (state.detail.matches || []).find(function (m) { return m.designationId === state.detailDesignationId; });
+    var rec = state.recs.find(function (r) { return r.designationId === state.detailDesignationId; }) || null;
+    fillSelect('detail-designation', state.recs.map(function (r) {
+      return { value: r.designationId, label: r.title + ' — ' + pct(r.matchScore) };
+    }), state.detailDesignationId, 'No designations');
+
+    var score = stored ? stored.matchScore : (rec ? rec.matchScore : null);
+    var explanation = stored ? stored.explanation : (rec ? rec.explanation : '');
+    var matched = rec ? rec.matchedSkills : (stored ? stored.matchedSkills : []);
+    var partial = rec ? rec.partialSkills : (stored ? stored.partialSkills : []);
+    var missing = rec ? rec.missingSkills : (stored ? stored.missingSkills : []);
+
+    var breakdown = stored
+      ? barRow('Required skills', stored.requiredScore) + barRow('Preferred skills', stored.preferredScore) +
+        barRow('Experience', stored.experienceScore) + barRow('Education', stored.educationScore)
+      : '<p class="font-body text-body-sm text-text-secondary">Component scores are saved after running <strong>Run AI Scoring Batch</strong> for this designation. The skill analysis below is calculated live from the resume.</p>';
+
+    var recList = state.recs.length ? state.recs.map(function (r) {
+      return '<li class="flex items-center justify-between gap-3 py-2 border-b border-border-subtle font-body text-body-sm">' +
+        '<button type="button" data-action="select-designation" data-id="' + esc(r.designationId) + '" class="text-left text-text-primary hover:text-primary">' + esc(r.title) + '</button>' +
+        '<span class="tabular-nums">' + scoreBadge(r.matchScore) + '</span></li>';
+    }).join('') : '<li class="font-body text-body-sm text-text-secondary">Create job designations to see recommendations.</li>';
+
+    var hasScore = score !== null && score !== undefined;
+    box.innerHTML =
+      '<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">' +
+        '<div class="lg:col-span-8 bg-surface border border-border rounded-xl p-6 shadow-sm flex flex-col gap-5">' +
+          '<header class="flex flex-wrap items-center justify-between gap-4">' +
+            '<div class="flex flex-col">' +
+              '<h3 class="font-headline text-title-lg text-text-primary">' + esc(c.name) + (rec ? ' — ' + esc(rec.title) : '') + '</h3>' +
+              '<p class="font-body text-body-sm text-text-secondary">' + esc(c.experienceYears) + ' yrs experience • ' + esc(c.email || 'No email') + ' • ' + esc(c.phone || 'No phone') + '</p>' +
+            '</div>' +
+            (hasScore ? '<div class="flex flex-col items-end"><span class="inline-flex items-center px-3 py-1 rounded-full bg-success text-on-surface font-headline text-title-lg tabular-nums">' + pct(score) + ' Match</span>' +
+              (stored ? '<span class="font-body text-label-sm text-text-secondary mt-1">Saved result</span>' : '<span class="font-body text-label-sm text-text-secondary mt-1">Live preview</span>') + '</div>' : '') +
+          '</header>' +
+          '<p class="font-body text-body-md text-text-primary">' + esc(explanation || 'Select a designation to see the explanation.') + '</p>' +
+          '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' + breakdown + '</div>' +
+          '<div class="flex flex-col gap-2"><h4 class="font-body text-body-sm text-text-primary">Qualifications</h4>' +
+            '<p class="font-body text-body-sm text-text-secondary whitespace-pre-line">' + esc(c.education || 'No education details extracted.') + '</p></div>' +
+          '<div class="flex flex-col gap-2"><h4 class="font-body text-body-sm text-text-primary">Experience</h4>' +
+            '<p class="font-body text-body-sm text-text-secondary whitespace-pre-line">' + esc(c.experience.join('\n') || 'No experience section extracted.') + '</p></div>' +
+          '<div class="grid grid-cols-1 md:grid-cols-3 gap-4 font-body text-body-sm">' +
+            '<div><h4 class="text-text-primary mb-1">Projects</h4><p class="text-text-secondary whitespace-pre-line">' + esc(c.projects.join('\n') || '—') + '</p></div>' +
+            '<div><h4 class="text-text-primary mb-1">Internships</h4><p class="text-text-secondary whitespace-pre-line">' + esc(c.internships.join('\n') || '—') + '</p></div>' +
+            '<div><h4 class="text-text-primary mb-1">Certifications</h4><p class="text-text-secondary whitespace-pre-line">' + esc(c.certifications.join('\n') || '—') + '</p></div>' +
+          '</div>' +
+          '<div class="flex flex-col gap-2"><h4 class="font-body text-body-sm text-text-primary">Resume text (preview)</h4>' +
+            '<pre class="whitespace-pre-wrap break-words bg-surface-dim border border-border-subtle rounded-lg p-3 font-body text-label-sm text-text-secondary max-h-64 overflow-auto">' + esc(state.detail.resumePreview || 'No resume text available.') + '</pre></div>' +
+        '</div>' +
+        '<aside class="lg:col-span-4 bg-surface border border-border rounded-xl p-6 shadow-sm flex flex-col gap-5">' +
+          '<div class="flex flex-col gap-3">' +
+            '<h3 class="font-headline text-title-lg text-text-primary">Skill Alignment</h3>' +
+            '<div class="flex flex-col gap-2"><span class="font-body text-label-sm text-text-secondary">Matched</span><div class="flex flex-wrap gap-2">' + skillChips(matched, 'bg-success text-on-surface') + '</div></div>' +
+            '<div class="flex flex-col gap-2"><span class="font-body text-label-sm text-text-secondary">Partially matched (in resume text only)</span><div class="flex flex-wrap gap-2">' + skillChips(partial, 'bg-accent text-on-surface') + '</div></div>' +
+            '<div class="flex flex-col gap-2"><span class="font-body text-label-sm text-text-secondary">Missing</span><div class="flex flex-wrap gap-2">' + skillChips(missing, 'bg-surface-container text-text-secondary') + '</div></div>' +
+          '</div>' +
+          '<div class="flex flex-col gap-2"><h4 class="font-headline text-title-lg text-text-primary">Recommended Designations</h4><ul class="flex flex-col">' + recList + '</ul></div>' +
+          '<div class="flex flex-col gap-2">' +
+            '<button type="button" data-action="export-candidate" class="w-full inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm px-4 py-2 rounded-lg">Export Candidate CSV</button>' +
+            '<button type="button" data-action="candidate-report" class="w-full px-4 py-2 rounded-lg border border-border font-body text-body-sm hover:bg-surface-container">Show Candidate Report Summary</button>' +
+            '<button type="button" data-action="edit-candidate" data-id="' + esc(c.candidateId) + '" class="w-full px-4 py-2 rounded-lg border border-border font-body text-body-sm hover:bg-surface-container">Edit Candidate Details</button>' +
+          '</div>' +
+        '</aside>' +
+      '</div>';
+  }
+
+  async function showCandidateReport() {
+    if (!state.detailCandidateId) return toast('Select a candidate first.', 'error');
+    var r = await run('Generating report…', function () { return call('getCandidateReport', state.detailCandidateId); });
+    if (!r) return;
+    $('candidate-report-box').innerHTML =
+      '<div class="bg-surface border border-border rounded-xl p-6 shadow-sm flex flex-col gap-3">' +
+      '<h3 class="font-headline text-title-lg text-text-primary">Candidate Report — ' + esc(r.candidate.name) + '</h3>' +
+      '<p class="font-body text-body-sm text-text-secondary">' + esc(r.summary) + '</p>' +
+      '<p class="font-body text-label-sm text-text-secondary">Generated ' + esc(r.generatedAt) + '</p></div>';
+    renderActivityAfterAction();
+  }
+
+  function renderActivityAfterAction() { /* activity refreshed on next data load */ }
+
+  // ------------------------------------------------------------------
+  // RESUME UPLOAD QUEUE & BATCH SCORING
+  // ------------------------------------------------------------------
+  function addFiles(fileList) {
+    var allowed = ['pdf', 'docx', 'txt'];
+    Array.prototype.forEach.call(fileList || [], function (f) {
+      var ext = (f.name.split('.').pop() || '').toLowerCase();
+      if (allowed.indexOf(ext) === -1) { toast('"' + f.name + '" is not a PDF, DOCX or TXT file.', 'error'); return; }
+      if (f.size > MAX_FILE_BYTES) { toast('"' + f.name + '" is larger than 10 MB.', 'error'); return; }
+      if (state.queue.length >= MAX_QUEUE) { toast('A batch can contain up to 100 files.', 'error'); return; }
+      state.queue.push({ id: Date.now() + '-' + Math.random().toString(36).slice(2), file: f, name: f.name, status: 'Queued', message: '' });
+    });
+    renderQueue();
+  }
+
+  function renderQueue() {
+    $('queue-count').textContent = state.queue.length;
+    if (!state.queue.length) {
+      $('queue-list').innerHTML = '<li class="font-body text-body-sm text-text-secondary">No files selected yet.</li>';
+      return;
+    }
+    $('queue-list').innerHTML = state.queue.map(function (q) {
+      var color = q.status === 'Processed' ? 'text-success' : (q.status === 'Failed' ? 'text-error' : 'text-primary');
+      var remove = q.status === 'Queued'
+        ? '<button type="button" data-action="remove-queue" data-id="' + esc(q.id) + '" class="text-text-secondary hover:text-error" aria-label="Remove file"><span class="material-symbols-outlined text-body-md">close</span></button>'
+        : '';
+      return '<li class="flex items-start justify-between gap-3 bg-surface-dim border border-border-subtle rounded-lg px-3 py-2">' +
+        '<div class="flex flex-col min-w-0">' +
+        '<span class="font-body text-body-sm text-text-primary truncate">' + esc(q.name) + '</span>' +
+        '<span class="font-body text-label-sm ' + color + '">' + esc(q.status) + (q.message ? ' — ' + esc(q.message) : '') + '</span></div>' + remove + '</li>';
+    }).join('');
+  }
+
+  function readBase64(file) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () { resolve(String(reader.result).split(',')[1] || ''); };
+      reader.onerror = function () { reject(new Error('Could not read ' + file.name)); };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function runBatch() {
+    if (state.batchRunning) return;
+    var designationId = $('target-role').value;
+    if (!designationId) return toast('Create and select a job designation first.', 'error');
+    var items = state.queue.filter(function (q) { return q.status === 'Queued'; });
+    if (!items.length) return toast('Add resume files to the upload queue first.', 'error');
+
+    state.batchRunning = true;
+    $('run-batch').disabled = true;
+    var processedIds = [];
+
+    for (var i = 0; i < items.length; i++) {
+      var item = items[i];
+      try {
+        item.status = 'Uploading…'; renderQueue();
+        var base64 = await readBase64(item.file);
+        var up = await call('uploadResume', { fileName: item.name, mimeType: item.file.type || '', base64Data: base64 });
+
+        item.status = 'Analysing…'; renderQueue();
+        var cand = await call('processResume', up.candidateId);
+        processedIds.push(up.candidateId);
+        item.status = 'Processed';
+        item.message = cand && cand.name ? 'Extracted: ' + cand.name : 'Processed';
+      } catch (e) {
+        item.status = 'Failed';
+        item.message = e.message || 'Unknown error';
+      }
+      renderQueue();
+    }
+
+    var results = [];
+    if (processedIds.length) {
+      results = (await run('Scoring candidates against the designation…', function () {
+        return call('runMatching', designationId, processedIds);
+      })) || [];
+    }
+    renderBatchResults(results, designationId, processedIds.length, items.length);
+
+    state.batchRunning = false;
+    $('run-batch').disabled = false;
+    await Promise.all([loadStats(), loadDesignations(), loadAllCandidates(), loadDashboardCandidates()]).catch(function (e) {
+      toast(e.message, 'error');
+    });
+    toast('Batch complete: ' + processedIds.length + ' of ' + items.length + ' resume(s) processed.');
+  }
+
+  function renderBatchResults(results, designationId, processedCount, totalCount) {
+    var box = $('batch-results');
+    if (!results.length) {
+      box.innerHTML = '<div class="bg-surface border border-border rounded-xl p-6 font-body text-body-sm text-text-secondary">' +
+        (totalCount ? 'No resumes were processed successfully. Check the error messages in the upload queue.' : 'No batch has been run yet.') + '</div>';
+      return;
+    }
+    var threshold = Number($('min-threshold').value) || 85;
+    var above = results.filter(function (r) { return r.matchScore >= threshold; }).length;
+    var title = (state.designations.find(function (d) { return d.designationId === designationId; }) || {}).title || 'selected designation';
+    box.innerHTML =
+      '<div class="bg-surface border border-border rounded-xl shadow-sm overflow-hidden">' +
+      '<div class="px-6 py-4 border-b border-border bg-surface-dim flex flex-wrap items-center justify-between gap-2">' +
+      '<h3 class="font-headline text-title-lg text-text-primary">Batch results — ' + esc(title) + '</h3>' +
+      '<span class="font-body text-body-sm text-text-secondary">' + processedCount + ' processed • ' + above + ' at or above ' + threshold + '%</span></div>' +
+      '<div class="overflow-x-auto"><table class="w-full text-left min-w-[720px]"><thead class="bg-surface-dim border-b border-border"><tr>' +
+      '<th class="px-4 py-3 font-body text-label-sm text-text-secondary uppercase">Candidate</th>' +
+      '<th class="px-4 py-3 font-body text-label-sm text-text-secondary uppercase">AI Match</th>' +
+      '<th class="px-4 py-3 font-body text-label-sm text-text-secondary uppercase">Matched</th>' +
+      '<th class="px-4 py-3 font-body text-label-sm text-text-secondary uppercase">Partial</th>' +
+      '<th class="px-4 py-3 font-body text-label-sm text-text-secondary uppercase">Missing</th>' +
+      '<th class="px-4 py-3 text-right font-body text-label-sm text-text-secondary uppercase">Action</th></tr></thead><tbody class="divide-y divide-border-subtle">' +
+      results.map(function (r) {
+        return '<tr><td class="px-4 py-3 font-body text-body-sm text-text-primary">' + esc(r.candidateName) + '</td>' +
+          '<td class="px-4 py-3">' + scoreBadge(r.matchScore) + (r.matchScore >= threshold ? ' <span class="font-body text-label-sm text-primary">★</span>' : '') + '</td>' +
+          '<td class="px-4 py-3 font-body text-label-sm text-text-primary">' + esc(r.matchedSkills.join(', ') || '—') + '</td>' +
+          '<td class="px-4 py-3 font-body text-label-sm text-text-secondary">' + esc(r.partialSkills.join(', ') || '—') + '</td>' +
+          '<td class="px-4 py-3 font-body text-label-sm text-text-secondary">' + esc(r.missingSkills.join(', ') || '—') + '</td>' +
+          '<td class="px-4 py-3 text-right"><button type="button" data-action="inspect" data-id="' + esc(r.candidateId) + '" class="font-body text-body-sm text-primary hover:text-primary-hover">Inspect</button></td></tr>';
+      }).join('') +
+      '</tbody></table></div>' +
+      '<div class="px-6 py-3 font-body text-label-sm text-text-secondary border-t border-border">Scores are explainable: each one is built from required, preferred, experience and education components shown in Match Detail.</div></div>';
+  }
+
+  // ------------------------------------------------------------------
+  // COMPARISON
+  // ------------------------------------------------------------------
+  function renderCompareOptions() {
+    var processed = state.allCandidates.filter(function (c) { return c.status === 'Processed'; });
+    if (!processed.length) {
+      $('compare-list').innerHTML = '<p class="font-body text-body-sm text-text-secondary col-span-2">Process at least two resumes to compare candidates.</p>';
+    } else {
+      $('compare-list').innerHTML = processed.map(function (c) {
+        var checked = state.compareSelection && state.compareSelection.has(c.candidateId) ? ' checked' : '';
+        return '<label class="flex items-center gap-3 border border-border rounded-lg px-3 py-2 cursor-pointer hover:bg-surface-dim">' +
+          '<input type="checkbox" class="compare-check h-4 w-4" value="' + esc(c.candidateId) + '"' + checked + '>' +
+          '<span class="font-body text-body-sm text-text-primary">' + esc(c.name) + '</span>' +
+          '<span class="font-body text-label-sm text-text-secondary ml-auto">' + esc(c.experienceYears) + ' yrs</span></label>';
+      }).join('');
+    }
+    updateCompareCount();
+  }
+
+  if (!state.compareSelection) state.compareSelection = new Set();
+
+  function updateCompareCount() {
+    $('compare-count').textContent = '(' + state.compareSelection.size + ' selected)';
+  }
+
+  async function runCompare() {
+    var ids = Array.from(state.compareSelection);
+    if (ids.length < 2) return toast('Select at least 2 candidates to compare.', 'error');
+    if (ids.length > 5) return toast('You can compare up to 5 candidates at a time.', 'error');
+    var designationId = $('compare-designation').value;
+    if (!designationId) return toast('Create and select a job designation first.', 'error');
+    var data = await run('Comparing candidates…', function () { return call('compareCandidates', ids, designationId); });
+    if (!data) return;
+    renderComparison(data);
+  }
+
+  function renderComparison(data) {
+    var cols = data.candidates;
+    var head = '<th class="px-6 py-4 w-56 font-body text-label-sm text-text-secondary uppercase tracking-wider">Criterion</th>' +
+      cols.map(function (c) {
+        return '<th class="px-6 py-4 font-headline text-title-lg text-text-primary">' + esc(c.name) + '<div class="font-body text-body-sm text-primary">' + pct(c.matchScore) + '</div></th>';
+      }).join('');
+    function row(label, fn) {
+      return '<tr><th scope="row" class="px-6 py-4 text-left font-body text-body-sm text-text-secondary">' + esc(label) + '</th>' +
+        cols.map(function (c) { return '<td class="px-6 py-4 font-body text-body-sm text-text-primary align-top">' + fn(c) + '</td>'; }).join('') + '</tr>';
+    }
+    var body = [
+      row('Experience', function (c) { return esc(c.experienceYears) + ' yrs'; }),
+      row('Education', function (c) { return '<span class="whitespace-pre-line">' + esc(c.education || '—') + '</span>'; }),
+      row('Required skills', function (c) { return pct(c.requiredScore); }),
+      row('Preferred skills', function (c) { return pct(c.preferredScore); }),
+      row('Experience fit', function (c) { return pct(c.experienceScore); }),
+      row('Education fit', function (c) { return pct(c.educationScore); }),
+      row('Matched skills', function (c) { return esc(c.matchedSkills.join(', ') || '—'); }),
+      row('Partial skills', function (c) { return esc(c.partialSkills.join(', ') || '—'); }),
+      row('Missing skills', function (c) { return esc(c.missingSkills.join(', ') || '—'); }),
+      row('AI explanation', function (c) { return '<span class="text-label-sm">' + esc(c.explanation) + '</span>'; })
+    ].join('');
+    $('compare-result').innerHTML =
+      '<div class="bg-surface border border-border rounded-xl shadow-sm overflow-x-auto">' +
+      '<div class="px-6 py-3 border-b border-border bg-surface-dim font-body text-body-sm text-text-secondary">Designation: ' + esc(data.designation.title) + '</div>' +
+      '<table class="w-full text-left border-collapse min-w-[640px]"><thead class="bg-surface-dim border-b border-border"><tr>' + head + '</tr></thead>' +
+      '<tbody class="divide-y divide-border-subtle">' + body + '</tbody></table></div>';
+  }
+
+  // ------------------------------------------------------------------
+  // ANALYTICS — DESIGNATION REPORT
+  // ------------------------------------------------------------------
+  async function loadDesignationReport(id) {
+    if (!id) { $('report-content').innerHTML = '<p class="font-body text-body-sm text-text-secondary">Create a job designation to see its report.</p>'; return; }
+    var r = await run('Building designation report…', function () { return call('getDesignationReport', id); });
+    if (!r) return;
+    var total = r.candidateCount || 0;
+    var band = function (label, n, cls) {
+      var w = total ? Math.round((n / total) * 100) : 0;
+      return '<div class="flex flex-col gap-1"><div class="flex justify-between font-body text-body-sm"><span>' + esc(label) +
+        '</span><span class="tabular-nums text-text-secondary">' + n + '</span></div>' +
+        '<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden"><div class="bar-fill h-full ' + cls + ' rounded-full" style="width:' + w + '%"></div></div></div>';
+    };
+    var gaps = r.commonMissingSkills.length
+      ? r.commonMissingSkills.map(function (g) {
+          return '<li class="flex justify-between font-body text-body-sm border-b border-border-subtle py-2"><span>' + esc(g.skill) + '</span><span class="text-text-secondary tabular-nums">' + g.candidates + ' candidate(s)</span></li>';
+        }).join('')
+      : '<li class="font-body text-body-sm text-text-secondary">No common skill gaps found.</li>';
+    var rows = r.results.length
+      ? r.results.map(function (m) {
+          return '<tr><td class="px-4 py-3 font-body text-body-sm">' + esc(m.candidateName) + '</td><td class="px-4 py-3">' + scoreBadge(m.matchScore) + '</td>' +
+            '<td class="px-4 py-3 font-body text-label-sm text-text-secondary">' + esc(m.missingSkills.join(', ') || '—') + '</td></tr>';
+        }).join('')
+      : emptyRow(3, 'No match results for this designation yet. Run AI Scoring Batch first.');
+    $('report-content').innerHTML =
+      '<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">' +
+        '<div class="lg:col-span-5 flex flex-col gap-4">' +
+          '<div class="grid grid-cols-2 gap-3">' +
+            '<div class="p-4 rounded-lg bg-surface-dim border border-border-subtle"><span class="font-body text-label-sm text-text-secondary">Candidates scored</span><div class="font-headline text-headline-sm tabular-nums">' + total + '</div></div>' +
+            '<div class="p-4 rounded-lg bg-surface-dim border border-border-subtle"><span class="font-body text-label-sm text-text-secondary">Average match</span><div class="font-headline text-headline-sm text-primary tabular-nums">' + pct(r.averageScore) + '</div></div>' +
+          '</div>' +
+          '<div class="flex flex-col gap-3">' +
+            band('Strong (85%+)', r.bands.strong, 'bg-success') +
+            band('Good (70–84%)', r.bands.good, 'bg-primary') +
+            band('Partial (50–69%)', r.bands.partial, 'bg-accent') +
+            band('Weak (<50%)', r.bands.weak, 'bg-error') +
+          '</div>' +
+          '<div><h4 class="font-body text-body-sm text-text-primary mb-2">Most common missing skills</h4><ul class="flex flex-col">' + gaps + '</ul></div>' +
+        '</div>' +
+        '<div class="lg:col-span-7 overflow-x-auto border border-border rounded-lg">' +
+          '<table class="w-full text-left min-w-[480px]"><thead class="bg-surface-dim border-b border-border"><tr>' +
+          '<th class="px-4 py-3 font-body text-label-sm text-text-secondary uppercase">Candidate</th>' +
+          '<th class="px-4 py-3 font-body text-label-sm text-text-secondary uppercase">Match</th>' +
+          '<th class="px-4 py-3 font-body text-label-sm text-text-secondary uppercase">Missing skills</th></tr></thead>' +
+          '<tbody class="divide-y divide-border-subtle">' + rows + '</tbody></table>' +
+        '</div>' +
+      '</div>';
+  }
+
+  // ------------------------------------------------------------------
+  // SKILL/NAV SMALL HELPERS
+  // ------------------------------------------------------------------
+  function renderFilterDependentViews() {
+    renderDashTable();
+  }
+
+  // ------------------------------------------------------------------
+  // EVENT WIRING
+  // ------------------------------------------------------------------
+  document.addEventListener('click', async function (e) {
+    var closeBtn = e.target.closest('[data-close]');
+    if (closeBtn) { closeModal(closeBtn.getAttribute('data-close')); return; }
+
+    var el = e.target.closest('[data-action]');
+    if (!el) return;
+    var action = el.getAttribute('data-action');
+    var id = el.getAttribute('data-id');
+
+    switch (action) {
+      case 'dash-chip':
+        state.dashDesignation = id;
+        renderDesignationChips();
+        await run('Loading ranked candidates…', loadDashboardCandidates);
+        break;
+      case 'inspect':
+        await openDetail(id, true);
+        break;
+      case 'select-designation':
+        state.detailDesignationId = id;
+        renderDetail();
+        break;
+      case 'edit-candidate':
+        openCandidateEdit(id);
+        break;
+      case 'delete-candidate':
+        if (await confirmDialog('Delete this candidate, their resume details and match results? The resume file moves to Google Drive trash.')) {
+          await run('Deleting candidate…', async function () {
+            await call('deleteCandidate', id);
+            toast('Candidate deleted.');
+            await reloadCandidateData();
+          });
+        }
+        break;
+      case 'reprocess-candidate':
+        await run('Re-analysing resume…', async function () {
+          await call('processResume', id);
+          toast('Resume re-analysed.');
+          await reloadCandidateData();
+        });
+        break;
+      case 'new-designation':
+        openDesignationForm(null);
+        break;
+      case 'edit-designation':
+        openDesignationForm(id);
+        break;
+      case 'delete-designation':
+        if (await confirmDialog('Delete this job designation and its saved match results? Candidates are kept.')) {
+          await run('Deleting designation…', async function () {
+            await call('deleteDesignation', id);
+            toast('Job designation deleted.');
+            await Promise.all([loadDesignations(), loadStats(), loadDashboardCandidates()]);
+          });
+        }
+        break;
+      case 'use-designation':
+        $('target-role').value = id;
+        $('screening').scrollIntoView({ behavior: 'smooth' });
+        toast('Target designation set for screening.');
+        break;
+      case 'run-batch':
+        await runBatch();
+        break;
+      case 'clear-queue':
+        state.queue = state.queue.filter(function (q) { return q.status === 'Queued'; });
+        renderQueue();
+        break;
+      case 'remove-queue':
+        state.queue = state.queue.filter(function (q) { return q.id !== id; });
+        renderQueue();
+        break;
+      case 'compare-run':
+        await runCompare();
+        break;
+      case 'export-candidates':
+        var csvAll = await run('Preparing candidates CSV…', function () { return call('exportReportCsv', 'candidates', ''); });
+        if (csvAll) { downloadCsv(csvAll.fileName, csvAll.csv); toast('CSV ready: ' + csvAll.fileName); }
+        break;
+      case 'export-designation':
+        var dId = $('report-designation').value;
+        if (!dId) return toast('Create and select a job designation first.', 'error');
+        var csvD = await run('Preparing designation report…', function () { return call('exportReportCsv', 'designation', dId); });
+        if (csvD) { downloadCsv(csvD.fileName, csvD.csv); toast('CSV ready: ' + csvD.fileName); }
+        break;
+      case 'export-candidate':
+        if (!state.detailCandidateId) return toast('Select a candidate first.', 'error');
+        var csvC = await run('Preparing candidate CSV…', function () { return call('exportReportCsv', 'candidate', state.detailCandidateId); });
+        if (csvC) { downloadCsv(csvC.fileName, csvC.csv); toast('CSV ready: ' + csvC.fileName); }
+        break;
+      case 'candidate-report':
+        await showCandidateReport();
+        break;
+      default:
+        break;
+    }
+  });
+
+  // Mobile menu
+  $('menu-toggle').addEventListener('click', function () {
+    var nav = $('mobile-nav');
+    nav.hidden = !nav.hidden;
+    this.setAttribute('aria-expanded', String(!nav.hidden));
+  });
+  document.querySelectorAll('.mobile-link').forEach(function (a) {
+    a.addEventListener('click', function () { $('mobile-nav').hidden = true; $('menu-toggle').setAttribute('aria-expanded', 'false'); });
+  });
+
+  // Search and filters
+  $('dash-search').addEventListener('input', renderDashTable);
+  $('cand-search').addEventListener('input', renderCandidateTable);
+  $('cand-status').addEventListener('change', renderCandidateTable);
+  $('detail-candidate').addEventListener('change', function () { openDetail(this.value, false); });
+  $('detail-designation').addEventListener('change', function () {
+    state.detailDesignationId = this.value;
+    renderDetail();
+  });
+  $('report-designation').addEventListener('change', function () { loadDesignationReport(this.value); });
+  $('target-role').addEventListener('change', function () { /* selection is read when the batch runs */ });
+
+  // Comparison checkboxes (max 5)
+  $('compare-list').addEventListener('change', function (e) {
+    if (!e.target.classList.contains('compare-check')) return;
+    var value = e.target.value;
+    if (e.target.checked) {
+      if (state.compareSelection.size >= 5) {
+        e.target.checked = false;
+        toast('You can compare up to 5 candidates at a time.', 'error');
+        return;
+      }
+      state.compareSelection.add(value);
+    } else {
+      state.compareSelection.delete(value);
+    }
+    updateCompareCount();
+  });
+
+  // Forms
+  $('designation-form').addEventListener('submit', saveDesignationForm);
+  $('candidate-form').addEventListener('submit', saveCandidateForm);
+
+  // Resume upload (click, file picker, drag and drop)
+  var dropzone = $('dropzone');
+  $('resume-input').addEventListener('change', function () {
+    addFiles(this.files);
+    this.value = '';
+  });
+  ['dragenter', 'dragover'].forEach(function (evt) {
+    dropzone.addEventListener(evt, function (e) {
+      e.preventDefault();
+      dropzone.classList.add('border-primary', 'bg-surface-container');
+    });
+  });
+  ['dragleave', 'drop'].forEach(function (evt) {
+    dropzone.addEventListener(evt, function (e) {
+      e.preventDefault();
+      dropzone.classList.remove('border-primary', 'bg-surface-container');
+    });
+  });
+  dropzone.addEventListener('drop', function (e) {
+    if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
+  });
+
+  // Close modals with Escape
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      ['designation-modal', 'candidate-modal'].forEach(function (id) {
+        if (!$(id).hidden) closeModal(id);
+      });
+    }
+  });
+
+  // ------------------------------------------------------------------
+  // BOOT
+  // ------------------------------------------------------------------
+  async function boot() {
+    if (!(window.google && google.script && google.script.run)) {
+      toast('Backend not connected. Apps Script Web App URL la open pannunga.', 'error');
+      return;
+    }
+    showLoading('Connecting to TalentMatch AI…');
+    try {
+      await Promise.all([
+        loadStats(),
+        loadDesignations(),
+        loadAllCandidates(),
+        loadDashboardCandidates()
+      ].map(function (p) {
+        return p.catch(function (err) { toast(err.message, 'error'); });
+      }));
+      renderQueue();
+      renderDetail();
+      if (state.designations.length) {
+        await loadDesignationReport($('report-designation').value || state.designations[0].designationId)
+          .catch(function (err) { toast(err.message, 'error'); });
+      } else {
+        $('report-content').innerHTML = '<p class="font-body text-body-sm text-text-secondary">Create a job designation to see its report.</p>';
+      }
+    } finally {
+      hideLoading();
+    }
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>
