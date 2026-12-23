@@ -274,7 +274,7 @@ globalThis.tailwind.config = {
               </div>
               <div class="flex flex-col gap-1">
                 <h3 class="font-headline text-title-lg text-text-primary">Drop resumes here to screen</h3>
-                <p class="font-body text-body-sm text-text-secondary">PDF, DOCX or TXT • up to 10 MB each • up to 100 files per batch</p>
+                <p class="font-body text-body-sm text-text-secondary">PDF, DOCX or TXT • up to 3 MB each • up to 100 files per batch</p>
               </div>
               <span class="inline-flex items-center gap-2 bg-surface border border-border text-text-primary font-body text-body-sm px-4 py-2 rounded-lg">Browse Files</span>
               <input id="resume-input" type="file" multiple accept=".pdf,.docx,.txt" class="sr-only">
@@ -582,7 +582,7 @@ globalThis.tailwind.config = {
   // HELPERS
   // ------------------------------------------------------------------
   var $ = function (id) { return document.getElementById(id); };
-  var MAX_FILE_BYTES = 10 * 1024 * 1024;
+  var MAX_FILE_BYTES = 3 * 1024 * 1024;
   var MAX_QUEUE = 100;
 
   function esc(v) {
@@ -630,24 +630,31 @@ globalThis.tailwind.config = {
   }
 
   // ------------------------------------------------------------------
-  // BACKEND CALLS (google.script.run) — each returns the backend data or throws
+  // BACKEND CALLS — Vercel API route proxies requests to Google Apps Script
   // ------------------------------------------------------------------
   function call(fnName) {
     var args = Array.prototype.slice.call(arguments, 1);
-    return new Promise(function (resolve, reject) {
-      if (!(window.google && google.script && google.script.run)) {
-        reject(new Error('Backend not connected. Open TalentMatch AI from your deployed Apps Script Web App URL.'));
-        return;
+    return fetch('/api/talentmatch', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fnName: fnName, args: args })
+    }).then(async function (response) {
+      var result;
+      try {
+        result = await response.json();
+      } catch (err) {
+        throw new Error('The Vercel API returned a non-JSON response. Check the /api/talentmatch deployment.');
       }
-      var runner = google.script.run
-        .withSuccessHandler(function (res) {
-          if (res && res.success) resolve(res.data);
-          else reject(new Error((res && res.message) || 'The request failed.'));
-        })
-        .withFailureHandler(function (err) {
-          reject(new Error(err && err.message ? err.message : String(err)));
-        });
-      runner[fnName].apply(runner, args);
+      if (!response.ok) {
+        throw new Error((result && result.message) || ('Backend request failed (' + response.status + ').'));
+      }
+      if (result && result.success) return result.data;
+      throw new Error((result && result.message) || 'The request failed.');
+    }).catch(function (err) {
+      if (err instanceof TypeError) {
+        throw new Error('Cannot reach /api/talentmatch. Confirm the Vercel API function was deployed.');
+      }
+      throw err;
     });
   }
 
@@ -1631,10 +1638,6 @@ globalThis.tailwind.config = {
   // BOOT
   // ------------------------------------------------------------------
   async function boot() {
-    if (!(window.google && google.script && google.script.run)) {
-      toast('Backend not connected. Apps Script Web App URL la open pannunga.', 'error');
-      return;
-    }
     showLoading('Connecting to TalentMatch AI…');
     try {
       await Promise.all([
